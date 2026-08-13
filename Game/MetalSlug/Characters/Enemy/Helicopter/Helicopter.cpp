@@ -107,7 +107,7 @@ void Helicopter::AltitudeHold()
 	if (this->position.y - pm->GetPlayer()->GetPosition().y > Altitude)
 	{
 		this->position += Vector3(0, -105, 0) * Time::Delta();
-		D3DXMatrixTranslation(&T, this->position.x, this->position.y, this->position.z);
+		DxMath::Translation(&T, this->position.x, this->position.y, this->position.z);
 
 		world = S * R * T;
 		WB->SetWorld(world);
@@ -163,7 +163,7 @@ void Helicopter::PlayerPosTracking()
 void Helicopter::SetPos(Vector3 tempPos)
 {
 	this->position += tempPos * Time::Delta();
-	D3DXMatrixTranslation(&T, this->position.x, this->position.y, this->position.z);
+	DxMath::Translation(&T, this->position.x, this->position.y, this->position.z);
 
 	world = S * R * T;
 	WB->SetWorld(world);

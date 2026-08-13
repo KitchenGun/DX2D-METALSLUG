@@ -1,0 +1,7 @@
+{
+  "name": "dx2d-metalslug",
+  "version-string": "1.0.0",
+  "dependencies": [
+    "directxtk"
+  ]
+}

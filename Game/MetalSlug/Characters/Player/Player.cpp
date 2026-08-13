@@ -693,7 +693,7 @@ void Player::Move(Vector3 tempPos)
 	else
 	{
 		this->position += tempPos;
-		D3DXMatrixTranslation(&T, this->position.x, this->position.y, this->position.z);
+		DxMath::Translation(&T, this->position.x, this->position.y, this->position.z);
 
 		world = S * R * T;
 		WB->SetWorld(world);
@@ -707,7 +707,7 @@ void Player::ObbGroundMove(Vector3 tempPos)
 	Vector3 pos = Vector3(position.x + tempPos.x, 0, 0);
 	pos = Vector3(pos.x, (obbInfo->Gradient * pos.x) + obbInfo->alphaVal, 0);
 	this->position = pos;
-	D3DXMatrixTranslation(&T, this->position.x, this->position.y, this->position.z);
+	DxMath::Translation(&T, this->position.x, this->position.y, this->position.z);
 
 	world = S * R * T;
 	WB->SetWorld(world);
@@ -1218,7 +1218,7 @@ void Player::ColliderSizeChange(COLLIDER val)
 		this->size = Vector3(0,0,0);
 	}
 
-	D3DXMatrixScaling(&S, this->size.x, this->size.y, this->size.z);
+	DxMath::Scaling(&S, this->size.x, this->size.y, this->size.z);
 
 	world = S * R * T;
 	WB->SetWorld(world);

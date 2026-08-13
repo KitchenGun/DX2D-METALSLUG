@@ -1,0 +1,32 @@
+DX2D-METALSLUG - Third-party and asset notices
+================================================
+
+DirectX Tool Kit (DirectXTK)
+Copyright (c) Microsoft Corporation.
+Licensed under the MIT License.
+https://github.com/microsoft/DirectXTK
+Full text: LICENSES/DirectXTK-LICENSE.txt
+
+Dear ImGui
+Copyright (c) 2014-2019 Omar Cornut and contributors.
+Licensed under the MIT License.
+https://github.com/ocornut/imgui
+Full text: LICENSES/Dear-ImGui-LICENSE.txt
+
+FMOD Ex 4.24
+Copyright Firelight Technologies Pty Ltd.
+Only the FMOD Engine run-time library (fmodex.dll) is redistributed.
+Used for this non-commercial portfolio build under the applicable FMOD terms.
+https://www.fmod.com/licensing
+
+Metal Slug reference assets
+This repository is a non-commercial educational recreation inspired by
+Metal Slug. Character images, game images, and sounds originating from the
+Metal Slug series are not original assets created by the repository author.
+All rights to those materials remain with their respective rights holders.
+
+Original code contribution boundary
+The repository author implemented the Direct3D 11 rendering integration,
+game loop, animation, combat, projectile, enemy, collision, and stage data
+systems. Third-party libraries and referenced game assets are excluded from
+that authorship claim.

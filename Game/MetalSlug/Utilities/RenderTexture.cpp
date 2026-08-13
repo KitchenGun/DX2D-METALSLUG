@@ -64,19 +64,14 @@ void RenderTexture::RenderToTexture()//Begin과 동일한 과정을 밟음
 	//매개변수2.렌더링 파이프라인에 설정하는 렌더타겟 뷰의 배열. NULL을 넘기면, 렌더타겟이 설정되지 않게 된다.
 	//매개변수3.렌더링 파이프라인에 넘겨주는 깊이 / 스텐실 뷰의 포인터. NULL을 넘기면, 깊이 / 스텐실 버퍼가 설정되지 않게 된다.
 
-	DC->ClearRenderTargetView(renderTargetView, Graphics::Get()->GetClearColor());
+	const Color clearColor = Graphics::Get()->GetClearColor();
+	DC->ClearRenderTargetView(renderTargetView, &clearColor.x);
 	//화면을 깨끗히 지우라는 명령하는 함수
 	//매개변수1.렌더링 대상에 대한 포인터입니다.
 }
 
 void RenderTexture::SaveTexture(const wstring & path)
 {
-	HRESULT hr = D3DX11SaveTextureToFile
-	(
-		DC,							
-		renderTargetTexture,		//저장 질감의 포인터  //현재 그려져있는 rtv
-		D3DX11_IFF_PNG,				//저장 형식
-		path.c_str()				//저장 위치
-	);
+	HRESULT hr = DirectX::SaveWICTextureToFile(DC, renderTargetTexture, GUID_ContainerFormatPng, path.c_str());
 	ASSERT(hr);
 }

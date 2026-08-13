@@ -37,9 +37,9 @@ private:
 	HWND handle;
 	Vector3 position;
 
-	byte buttonStatus[MAX_INPUT_MOUSE];			//현재 버튼 상태
-	byte buttonOldStatus[MAX_INPUT_MOUSE];		//이전 버튼 상태
-	byte buttonMap[MAX_INPUT_MOUSE];			//최종 버튼 상태
+	BYTE buttonStatus[MAX_INPUT_MOUSE];			//현재 버튼 상태
+	BYTE buttonOldStatus[MAX_INPUT_MOUSE];		//이전 버튼 상태
+	BYTE buttonMap[MAX_INPUT_MOUSE];			//최종 버튼 상태
 
 	Vector3	wheelStatus;					//현재 휠 상태
 	Vector3 wheelOldStatus;					//이전 휠 상태

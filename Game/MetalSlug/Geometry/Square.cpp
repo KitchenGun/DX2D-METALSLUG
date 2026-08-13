@@ -44,15 +44,15 @@ Square::Square(Vector3 position, Vector3 size, float rotation,Color color)
 
 	IL->Create(VertexColor::descs, VertexColor::count, VS->GetBlob());
 
-	D3DXMatrixIdentity(&world);
+	DxMath::Identity(&world);
 
-	D3DXMatrixIdentity(&S);
-	D3DXMatrixIdentity(&R);
-	D3DXMatrixIdentity(&T);
+	DxMath::Identity(&S);
+	DxMath::Identity(&R);
+	DxMath::Identity(&T);
 
-	D3DXMatrixScaling(&S, size.x, size.y, size.z);
-	D3DXMatrixRotationZ(&R, (float)D3DXToRadian(rotation));
-	D3DXMatrixTranslation(&T, position.x, position.y, position.z);
+	DxMath::Scaling(&S, size.x, size.y, size.z);
+	DxMath::RotationZ(&R, (float)DirectX::XMConvertToRadians(rotation));
+	DxMath::Translation(&T, position.x, position.y, position.z);
 
 	world = S * R * T;
 
@@ -80,7 +80,7 @@ Square::~Square()
 void Square::Move(Vector3 position)
 {
 	this->position += position;
-	D3DXMatrixTranslation(&T, this->position.x, this->position.y, this->position.z);
+	DxMath::Translation(&T, this->position.x, this->position.y, this->position.z);
 
 	world = S * R * T;
 	WB->SetWorld(world);//내부에서 transpose해줌
@@ -138,14 +138,14 @@ void Square::SetColor(Color color)
 
 void Square::TransformVertices()
 {
-	//D3DXVec3TransformNormal() //벡터 이동   //지정된 행렬에 의해 3D 벡터 법선을 변환 한다.
-	D3DXVec3TransformCoord//정점 이동   //충돌을 체크하기 위한 좌표저장
+	//DxMath::TransformNormal() //벡터 이동   //지정된 행렬에 의해 3D 벡터 법선을 변환 한다.
+	DxMath::TransformCoord//정점 이동   //충돌을 체크하기 위한 좌표저장
 	(//지정된 행렬에 의해 3D 벡터를 변환 해, 그 결과를 w = 1 에 투영 한다.
 		&r.LT,						//반환할곳
 		&vertices[1].position,		//처리의 기본 정점정보
 		&world						//처리의 기본 매트릭스 정보
 	);
-	D3DXVec3TransformCoord//정점 이동
+	DxMath::TransformCoord//정점 이동
 	(
 		&r.RB,
 		&vertices[2].position,

@@ -59,7 +59,7 @@ void Bullet::Update()
 	{
 		if (rotation != 0 || rotation != 180)
 		{
-			Move(Speed * Vector3(cosf(D3DXToRadian(rotation)) * Time::Delta(), sinf(D3DXToRadian(rotation)) * Time::Delta(), 0));
+			Move(Speed * Vector3(cosf(DirectX::XMConvertToRadians(rotation)) * Time::Delta(), sinf(DirectX::XMConvertToRadians(rotation)) * Time::Delta(), 0));
 		}
 		else if (Dir == DIRECTION::RIGHT)
 			Move(Vector3(Speed * Time::Delta(), 0, 0));

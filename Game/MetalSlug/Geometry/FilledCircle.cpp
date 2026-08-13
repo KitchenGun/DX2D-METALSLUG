@@ -14,7 +14,7 @@ FilledCircle::FilledCircle(Vector3 position, Vector3 size, int segments, Color c
 		vertices[0].position = Vector3(0, 0, 0);
 		for (int i = 0; i < segments; i++)
 		{
-			float t = 2 * (float)D3DX_PI*i / segments;//각도 구하기
+			float t = 2 * (float)DirectX::XM_PI*i / segments;//각도 구하기
 			vertices[i+1].position = Vector3(cosf(t), -sinf(t), 0);
 			//sin값 -붙인 이유는 시계방향으로 그리기 위해서이다.
 		}
@@ -53,13 +53,13 @@ FilledCircle::FilledCircle(Vector3 position, Vector3 size, int segments, Color c
 
 	IL->Create(VertexColor::descs, VertexColor::count, VS->GetBlob());
 
-	D3DXMatrixIdentity(&world);
+	DxMath::Identity(&world);
 
-	D3DXMatrixIdentity(&S);
-	D3DXMatrixIdentity(&T);
+	DxMath::Identity(&S);
+	DxMath::Identity(&T);
 
-	D3DXMatrixScaling(&S, size.x, size.y, size.z);
-	D3DXMatrixTranslation(&T, position.x, position.y, position.z);
+	DxMath::Scaling(&S, size.x, size.y, size.z);
+	DxMath::Translation(&T, position.x, position.y, position.z);
 
 	world = S * T;
 

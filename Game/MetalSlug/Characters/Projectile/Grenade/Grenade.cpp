@@ -37,13 +37,13 @@ Grenade::Grenade(Vector3 position, Vector3 size, float rotation, DIRECTION dir, 
 	{
 		if (Dir == DIRECTION::RIGHT)
 		{
-			Angle = (float)D3DXToRadian(45);
+			Angle = (float)DirectX::XMConvertToRadians(45);
 			texture = new Texture2D(L"./_Textures/SFX/Weapon/RGrenade.png");
 			animator->SetCurrentAnimClip(L"RGrenade",false);
 		}
 		else if (Dir == DIRECTION::LEFT)
 		{
-			Angle = (float)D3DXToRadian(135);
+			Angle = (float)DirectX::XMConvertToRadians(135);
 			texture = new Texture2D(L"./_Textures/SFX/Weapon/LGrenade.png");
 			animator->SetCurrentAnimClip(L"LGrenade", false);
 		}
@@ -52,20 +52,20 @@ Grenade::Grenade(Vector3 position, Vector3 size, float rotation, DIRECTION dir, 
 	{
 		if (Dir == DIRECTION::RIGHT)
 		{
-			Angle = (float)D3DXToRadian(45);
+			Angle = (float)DirectX::XMConvertToRadians(45);
 			texture = new Texture2D(L"./_Textures/SFX/Weapon/REnemyGrenade.png");
 			animator->SetCurrentAnimClip(L"REnemyGrenade", false);
 		}
 		else if (Dir == DIRECTION::LEFT)
 		{
-			Angle = (float)D3DXToRadian(135);
+			Angle = (float)DirectX::XMConvertToRadians(135);
 			texture = new Texture2D(L"./_Textures/SFX/Weapon/LEnemyGrenade.png");
 			animator->SetCurrentAnimClip(L"LEnemyGrenade", false);
 		}
 	}
 	else if (pt == PROJECTILETYPE::BOSSARTY)
 	{
-		Angle = (float)D3DXToRadian(rotation);
+		Angle = (float)DirectX::XMConvertToRadians(rotation);
 		texture = new Texture2D(L"./_Textures/SFX/Weapon/EnemyBossArty.png");
 		animator->SetCurrentAnimClip(L"EnemyBossArty", false);
 	}
@@ -167,7 +167,7 @@ void Grenade::Move()
 		this->position = StartPos +
 			Vector3((Speed * cosf(Angle) * ThrowingTime), ((Speed * sinf(Angle) * ThrowingTime) - (0.5f * Gravity * powf(ThrowingTime, 2))), 0);
 	}
-	D3DXMatrixTranslation(&T, this->position.x, this->position.y, this->position.z);
+	DxMath::Translation(&T, this->position.x, this->position.y, this->position.z);
 	world = S * R * T;
 	WB->SetWorld(world);
 	TransformVertices();
@@ -178,9 +178,9 @@ void Grenade::Explosion()
 	if (pt == PROJECTILETYPE::Grenade)
 	{
 		this->size = Vector3(50 * 3, 107 * 3, 1);
-		D3DXMatrixScaling(&S, this->size.x, this->size.y, this->size.z);
+		DxMath::Scaling(&S, this->size.x, this->size.y, this->size.z);
 		this->position = HitPos + Vector3(0, 47 * 3, 0);
-		D3DXMatrixTranslation(&T, this->position.x, this->position.y, this->position.z);
+		DxMath::Translation(&T, this->position.x, this->position.y, this->position.z);
 		world = S * R * T;
 		WB->SetWorld(world);
 		TransformVertices();

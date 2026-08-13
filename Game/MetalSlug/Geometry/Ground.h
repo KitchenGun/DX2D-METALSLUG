@@ -27,9 +27,9 @@ public:
 	void Load()
 	{
 		//gui에서 변경값을 적용
-		D3DXMatrixScaling(&S, size.x, size.y, size.z);
-		D3DXMatrixRotationZ(&R, -rotation);
-		D3DXMatrixTranslation(&T, position.x, position.y, position.z);
+		DxMath::Scaling(&S, size.x, size.y, size.z);
+		DxMath::RotationZ(&R, -rotation);
+		DxMath::Translation(&T, position.x, position.y, position.z);
 
 		world = S * R * T;
 

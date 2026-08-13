@@ -5,52 +5,28 @@ class Texture2D
 public:
 	friend class Textures;
 
-public:
-	Texture2D(wstring filePath, D3DX11_IMAGE_LOAD_INFO* loadInfo = nullptr);
+	Texture2D(const wstring& filePath);
 	~Texture2D();
-	//오버로딩 readpixel
-	D3D11_TEXTURE2D_DESC ReadPixel(DXGI_FORMAT readFormat, vector<D3DXCOLOR>* pixels);
-	static D3D11_TEXTURE2D_DESC ReadPixel(ID3D11Texture2D* src, DXGI_FORMAT readFormat, vector<D3DXCOLOR>* pixels);
-	
-	void SaveFile(wstring filePath);
-	void SaveFile(wstring filePath, ID3D11Texture2D* originalTex, vector<D3DXCOLOR>& pixels, UINT width, UINT height);
-	static void SaveFile(wstring file, ID3D11Texture2D* src);
 
-	wstring GetFilePath() { return filePath; }
-	UINT GetWidth() { return metaData.width; }
-	UINT GetHeight() { return metaData.height; }
+	wstring GetFilePath() const { return filePath; }
+	UINT GetWidth() const { return width; }
+	UINT GetHeight() const { return height; }
 
-	void GetImageInfo(DirectX::TexMetadata* data)
-	{
-		*data = metaData;
-	}
-
-	ID3D11ShaderResourceView* GetSRV() { return view; }
-	ID3D11Texture2D* GetTexture();
-
+	ID3D11ShaderResourceView* GetSRV() const { return view; }
 private:
 	wstring filePath;
-	DirectX::TexMetadata metaData;
-	ID3D11ShaderResourceView* view;
+	UINT width = 0;
+	UINT height = 0;
+	ID3D11ShaderResourceView* view = nullptr;
 };
 
 struct TextureDesc
 {
 	wstring file;
-	UINT width, height;
-	DirectX::TexMetadata metaData;
-	ID3D11ShaderResourceView* view;
-	//desc 구조체 비교를 위한 연산자
-	bool operator==(const TextureDesc& desc)
-	{
-		bool b = true;
-		//And 비트연산자 //입력정보가 desc의 해당 정보인지 확인 하는듯함
-		b &= file == desc.file;
-		b &= width == desc.width;
-		b &= height == desc.height;
+	UINT width = 0;
+	UINT height = 0;
+	ID3D11ShaderResourceView* view = nullptr;
 
-		return b;
-	}
 };
 
 class Textures
@@ -58,13 +34,10 @@ class Textures
 public:
 	friend class Texture2D;
 
-public:
 	static void Create();
 	static void Delete();
 
 private:
-	static void Load(Texture2D* texture, D3DX11_IMAGE_LOAD_INFO* loadInfo = nullptr);
-
-private:
+	static void Load(Texture2D* texture);
 	static vector<TextureDesc> descs;
 };

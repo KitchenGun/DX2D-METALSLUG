@@ -12,9 +12,9 @@ Mouse::Mouse()
 	wheelOldStatus = Vector3(0.0f, 0.0f, 0.0f);
 	wheelMoveValue = Vector3(0.0f, 0.0f, 0.0f);
 
-	ZeroMemory(buttonStatus, sizeof(byte)*MAX_INPUT_MOUSE);
-	ZeroMemory(buttonOldStatus, sizeof(byte)*MAX_INPUT_MOUSE);
-	ZeroMemory(buttonMap, sizeof(byte)*MAX_INPUT_MOUSE);
+	ZeroMemory(buttonStatus, sizeof(BYTE)*MAX_INPUT_MOUSE);
+	ZeroMemory(buttonOldStatus, sizeof(BYTE)*MAX_INPUT_MOUSE);
+	ZeroMemory(buttonMap, sizeof(BYTE)*MAX_INPUT_MOUSE);
 
 	ZeroMemory(startDblClk, sizeof(DWORD)*MAX_INPUT_MOUSE);
 	ZeroMemory(buttonCount, sizeof(int)*MAX_INPUT_MOUSE);

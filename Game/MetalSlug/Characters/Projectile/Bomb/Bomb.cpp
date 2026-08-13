@@ -31,7 +31,7 @@ void Bomb::Render()
 void Bomb::Move(Vector3 position)
 {
 	this->position += position * Time::Delta();
-	D3DXMatrixTranslation(&T, this->position.x, this->position.y, this->position.z);
+	DxMath::Translation(&T, this->position.x, this->position.y, this->position.z);
 
 	world = S * R * T;
 	WB->SetWorld(world);

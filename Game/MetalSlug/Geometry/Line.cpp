@@ -34,16 +34,16 @@ Line::Line(Vector3 position, float length, float rotation,Color color)
 
 	IL->Create(VertexColor::descs, VertexColor::count, VS->GetBlob());
 
-	D3DXMatrixIdentity(&world);
+	DxMath::Identity(&world);
 
-	D3DXMatrixIdentity(&S);
-	D3DXMatrixIdentity(&R);
-	D3DXMatrixIdentity(&T);
+	DxMath::Identity(&S);
+	DxMath::Identity(&R);
+	DxMath::Identity(&T);
 
 	//행렬 곱을 생각하여서 y z의 0이 아닌 다른것을 넣어도 0이 됨으로 0을 넣는다
-	D3DXMatrixScaling(&S, length, 0 , 0);
-	D3DXMatrixRotationZ(&R, (float)D3DXToRadian(rotation));
-	D3DXMatrixTranslation(&T, position.x, position.y, position.z);
+	DxMath::Scaling(&S, length, 0 , 0);
+	DxMath::RotationZ(&R, (float)DirectX::XMConvertToRadians(rotation));
+	DxMath::Translation(&T, position.x, position.y, position.z);
 
 	world = S * R * T;
 
@@ -93,7 +93,7 @@ void Line::Render()
 void Line::Rotation(float rotation)
 {
 	this->rotation = rotation;
-	D3DXMatrixRotationZ(&R,(float)D3DXToRadian(this->rotation));
+	DxMath::RotationZ(&R,(float)DirectX::XMConvertToRadians(this->rotation));
 
 	world = S * R * T;
 	WB->SetWorld(world);//내부에서 transpose해줌
