@@ -29,3 +29,11 @@
 *.exe
 *.out
 *.app
+
+# Local build and release packaging output
+.vs/
+dist/
+vcpkg_installed/
+Game/Release/
+Game/MetalSlug/Release/
+Game/MetalSlug/MetalSlug/
