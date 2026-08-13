@@ -3,5 +3,6 @@
 
 void ViewFactory::GenerateSRV(const wstring& path, ID3D11ShaderResourceView** srv)
 {
-	ASSERT(DirectX::CreateWICTextureFromFile(DEVICE, DC, path.c_str(), nullptr, srv));
+	HRESULT hr = DirectX::CreateWICTextureFromFile(DEVICE, DC, path.c_str(), nullptr, srv);
+	ASSERT(hr);
 }

@@ -35,10 +35,19 @@ void Textures::Load(Texture2D* texture)
 
 	ID3D11Resource* resource = nullptr;
 	ID3D11ShaderResourceView* view = nullptr;
-	ASSERT(DirectX::CreateWICTextureFromFile(DEVICE, DC, texture->filePath.c_str(), &resource, &view));
+	HRESULT hr = DirectX::CreateWICTextureFromFile(DEVICE, DC, texture->filePath.c_str(), &resource, &view);
+	ASSERT(hr);
+	if (FAILED(hr)) return;
 
 	ID3D11Texture2D* textureResource = nullptr;
-	ASSERT(resource->QueryInterface(__uuidof(ID3D11Texture2D), reinterpret_cast<void**>(&textureResource)));
+	hr = resource->QueryInterface(__uuidof(ID3D11Texture2D), reinterpret_cast<void**>(&textureResource));
+	ASSERT(hr);
+	if (FAILED(hr))
+	{
+		SAFE_RELEASE(resource);
+		SAFE_RELEASE(view);
+		return;
+	}
 	D3D11_TEXTURE2D_DESC resourceDesc{};
 	textureResource->GetDesc(&resourceDesc);
 	SAFE_RELEASE(textureResource);
