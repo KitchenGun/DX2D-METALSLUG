@@ -88,8 +88,8 @@ void Building::ColliderSizeChange(COLLIDER val)
 	default:
 		break;
 	}
-	D3DXMatrixScaling(&S, this->size.x, this->size.y, this->size.z);
-	D3DXMatrixTranslation(&T, this->position.x, this->position.y, this->position.z);
+	DxMath::Scaling(&S, this->size.x, this->size.y, this->size.z);
+	DxMath::Translation(&T, this->position.x, this->position.y, this->position.z);
 	world = S * R * T;
 	WB->SetWorld(world);
 	TransformVertices();

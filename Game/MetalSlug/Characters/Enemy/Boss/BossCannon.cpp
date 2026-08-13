@@ -108,7 +108,7 @@ void BossCannon::SetAnimation()
 void BossCannon::SetSize(Vector3 tempSize)
 {
 	this->size = tempSize;
-	D3DXMatrixScaling(&S, this->size.x, this->size.y, this->size.z);
+	DxMath::Scaling(&S, this->size.x, this->size.y, this->size.z);
 
 	world = S * R * T;
 	WB->SetWorld(world);
@@ -117,7 +117,7 @@ void BossCannon::SetSize(Vector3 tempSize)
 
 void BossCannon::SetPos(Vector3 tempPos)
 {
-	D3DXMatrixTranslation(&T, tempPos.x, tempPos.y, tempPos.z);
+	DxMath::Translation(&T, tempPos.x, tempPos.y, tempPos.z);
 
 	world = S * R * T;
 	WB->SetWorld(world);

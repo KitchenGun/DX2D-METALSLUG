@@ -10,13 +10,13 @@ public:
 	WorldBuffer() : ShaderBuffer(&data, sizeof(WorldStruct))
 	{
 		//항등행열
-		D3DXMatrixIdentity(&data.world);
+		DxMath::Identity(&data.world);
 	}
 
 	void SetWorld(Matrix world) 
 	{
 		//전치 시킨다
-		D3DXMatrixTranspose(&data.world, &world);
+		DxMath::Transpose(&data.world, &world);
 	}
 
 	struct WorldStruct
@@ -33,18 +33,18 @@ public:
 	ViewProjectionBuffer() :ShaderBuffer(&data, sizeof(ViewProjStruct))
 	{
 		//항등행열
-		D3DXMatrixIdentity(&data.View);
-		D3DXMatrixIdentity(&data.Projection);
+		DxMath::Identity(&data.View);
+		DxMath::Identity(&data.Projection);
 	}
 	void SetView(Matrix view)
 	{
 		//전치 시킨다
-		D3DXMatrixTranspose(&data.View, &view);
+		DxMath::Transpose(&data.View, &view);
 	}
 	void SetProjection(Matrix projection)
 	{
 		//전치 시킨다
-		D3DXMatrixTranspose(&data.Projection, &projection);
+		DxMath::Transpose(&data.Projection, &projection);
 	}
 		
 	struct ViewProjStruct

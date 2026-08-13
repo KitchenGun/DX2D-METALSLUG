@@ -13,7 +13,7 @@ Circle::Circle(Vector3 position, Vector3 size, int segments, Color color)
 	{
 		for (int i = 0; i <= segments; ++i)
 		{
-			float t = 2 * (float)D3DX_PI*i / segments;//각도 구하기
+			float t = 2 * (float)DirectX::XM_PI*i / segments;//각도 구하기
 			
 			vertices[i].position = Vector3(cosf(t), -sinf(t), 0); //cosf은 반환이 float 값 cos은 double
 
@@ -38,13 +38,13 @@ Circle::Circle(Vector3 position, Vector3 size, int segments, Color color)
 
 	IL->Create(VertexColor::descs, VertexColor::count, VS->GetBlob());
 
-	D3DXMatrixIdentity(&world);
+	DxMath::Identity(&world);
 
-	D3DXMatrixIdentity(&S);
-	D3DXMatrixIdentity(&T);
+	DxMath::Identity(&S);
+	DxMath::Identity(&T);
 
-	D3DXMatrixScaling(&S, size.x, size.y, size.z);
-	D3DXMatrixTranslation(&T, position.x, position.y, position.z);
+	DxMath::Scaling(&S, size.x, size.y, size.z);
+	DxMath::Translation(&T, position.x, position.y, position.z);
 
 	world = S * T;
 

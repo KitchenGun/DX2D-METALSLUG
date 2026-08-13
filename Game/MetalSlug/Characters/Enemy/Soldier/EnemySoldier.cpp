@@ -408,7 +408,7 @@ void EnemySoldier::ScoutRangeCheck()
 void EnemySoldier::SetSize(Vector3 tempSize)
 {
 	this->size = tempSize;
-	D3DXMatrixScaling(&S, this->size.x, this->size.y, this->size.z);
+	DxMath::Scaling(&S, this->size.x, this->size.y, this->size.z);
 
 	world = S * R * T;
 	WB->SetWorld(world);//내부에서 transpose해줌

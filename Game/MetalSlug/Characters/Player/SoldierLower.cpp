@@ -127,7 +127,7 @@ void SoldierLower::SetAnimation()
 void SoldierLower::SetSize(Vector3 tempSize)
 {
 	this->size = tempSize;
-	D3DXMatrixScaling(&S, this->size.x, this->size.y, this->size.z);
+	DxMath::Scaling(&S, this->size.x, this->size.y, this->size.z);
 
 	world = S*R*T;
 	WB->SetWorld(world);//내부에서 transpose해줌
@@ -137,7 +137,7 @@ void SoldierLower::SetSize(Vector3 tempSize)
 void SoldierLower::SetPos(Vector3 tempPos)
 {
 	this->position = tempPos;
-	D3DXMatrixTranslation(&T, this->position.x, this->position.y, this->position.z);
+	DxMath::Translation(&T, this->position.x, this->position.y, this->position.z);
 
 	world = S * R * T;
 	WB->SetWorld(world);//내부에서 transpose해줌

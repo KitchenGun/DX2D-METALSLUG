@@ -46,15 +46,15 @@ TextureRect::TextureRect(Vector3 position, Vector3 size, float rotation)
 
 	IL->Create(VertexTexture::descs, VertexTexture::count, VS->GetBlob());
 
-	D3DXMatrixIdentity(&world);
+	DxMath::Identity(&world);
 
-	D3DXMatrixIdentity(&S);
-	D3DXMatrixIdentity(&R);
-	D3DXMatrixIdentity(&T);
+	DxMath::Identity(&S);
+	DxMath::Identity(&R);
+	DxMath::Identity(&T);
 
-	D3DXMatrixScaling(&S, size.x, size.y, size.z);
-	D3DXMatrixRotationZ(&R, (float)D3DXToRadian(rotation));
-	D3DXMatrixTranslation(&T, position.x, position.y, position.z);
+	DxMath::Scaling(&S, size.x, size.y, size.z);
+	DxMath::RotationZ(&R, (float)DirectX::XMConvertToRadians(rotation));
+	DxMath::Translation(&T, position.x, position.y, position.z);
 
 	world = S * R * T;
 
@@ -116,7 +116,7 @@ void TextureRect::SetShader(wstring shaderPath)
 void TextureRect::Move(Vector3 position)
 {
 	this->position = position;
-	D3DXMatrixTranslation(&T, this->position.x, this->position.y, this->position.z);
+	DxMath::Translation(&T, this->position.x, this->position.y, this->position.z);
 
 	world = S * R * T;
 	WB->SetWorld(world);
@@ -130,7 +130,7 @@ void TextureRect::MoveLocalRect(Vector4 localMove)
 void TextureRect::SetSize(Vector3 size)
 {
 	this->size = size;
-	D3DXMatrixScaling(&S, this->size.x, this->size.y, this->size.z);
+	DxMath::Scaling(&S, this->size.x, this->size.y, this->size.z);
 
 	world = S * R * T;
 	WB->SetWorld(world);//내부에서 transpose해줌
@@ -226,13 +226,13 @@ void TextureRect::GUI(int ordinal)//ordinal에 따라서 다르게 함수를 실행함
 			SaveTextAsFile(text);
 		}
 		//슬라이더를 사용하여 객체의 상태 변경 슬라이더에는 소수점 2자리까지만 출력함
-		ImGui::SliderFloat3("Translation", position, 0, WinMaxWidth, "%.2f");
-		ImGui::SliderFloat3("Size", size, 1, WinMaxWidth, "%.2f");
+		ImGui::SliderFloat3("Translation", &position.x, 0, WinMaxWidth, "%.2f");
+		ImGui::SliderFloat3("Size", &size.x, 1, WinMaxWidth, "%.2f");
 		ImGui::SliderAngle("Rotation", &rotation);
 		//gui에서 변경값을 적용
-		D3DXMatrixScaling(&S, size.x, size.y, size.z);
-		D3DXMatrixRotationZ(&R, -rotation);
-		D3DXMatrixTranslation(&T, position.x, position.y, position.z);
+		DxMath::Scaling(&S, size.x, size.y, size.z);
+		DxMath::RotationZ(&R, -rotation);
+		DxMath::Translation(&T, position.x, position.y, position.z);
 
 		world = S * R * T;
 

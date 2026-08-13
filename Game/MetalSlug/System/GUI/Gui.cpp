@@ -1,6 +1,8 @@
 #include "stdafx.h"
 #include "Gui.h"
 
+extern LRESULT ImGui_ImplWin32_WndProcHandler(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);
+
 Gui* Gui::instance = nullptr;
 
 void Gui::Create()
@@ -23,7 +25,7 @@ Gui * Gui::Get()
 LRESULT Gui::MSGProc(HWND handle, UINT message, WPARAM wParam, LPARAM lParam)
 {
 	//gui가 메세지 받기위해서 사용하는 것임
-	return ImGui_ImplWin32_Proc(handle, message, wParam, lParam);
+	return ImGui_ImplWin32_WndProcHandler(handle, message, wParam, lParam);
 }
 
 void Gui::Resize()//해상도 바뀌거나 기기가 바꿨을때 호출
@@ -77,12 +79,6 @@ void Gui::Render()
 	ImGui::Render();
 	ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());
 
-	ImGuiIO & io = ImGui::GetIO();
-	if (io.ConfigFlags & ImGuiConfigFlags_ViewportsEnable)
-	{
-		ImGui::UpdatePlatformWindows();
-		ImGui::RenderPlatformWindowsDefault();
-	}
 }
 
 Gui::Gui()
@@ -92,7 +88,6 @@ Gui::Gui()
 
 	ImGuiIO& io = ImGui::GetIO();
 	io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
-	io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
 	//핸들과 dc와 device를 넘겨줌
 	ImGui_ImplWin32_Init(handle);
 	ImGui_ImplDX11_Init(DEVICE, DC);

@@ -28,7 +28,7 @@ void Keyboard::Update()
 
 	for (DWORD i = 0; i < MAX_INPUT_KEY; i++)
 	{
-		byte key = KeyState[i] & 0x80;			//and 비트연산을 통해서 입력을 확인하고 80보다 크면 아스키 코드의 값이 아니다
+		BYTE key = KeyState[i] & 0x80;			//and 비트연산을 통해서 입력을 확인하고 80보다 크면 아스키 코드의 값이 아니다
 		KeyState[i] = key ? 1 : 0;				//입력했으면 1 입력이 없었으면 0으로 저장을 한다
 
 		int oldState = KeyOldState[i];

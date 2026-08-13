@@ -46,15 +46,15 @@ PlayerAnimationRect::PlayerAnimationRect(Vector3 position, Vector3 size, float r
 	IL->Create(VertexTexture::descs, VertexTexture::count, VS->GetBlob());
 	//공간 변환
 	WB = new WorldBuffer();
-	D3DXMatrixIdentity(&world);
+	DxMath::Identity(&world);
 
-	D3DXMatrixIdentity(&S);
-	D3DXMatrixIdentity(&R);
-	D3DXMatrixIdentity(&T);
+	DxMath::Identity(&S);
+	DxMath::Identity(&R);
+	DxMath::Identity(&T);
 
-	D3DXMatrixScaling(&S, size.x, size.y, size.z);
-	D3DXMatrixRotationZ(&R, (float)D3DXToRadian(rotation));
-	D3DXMatrixTranslation(&T, position.x, position.y, position.z);
+	DxMath::Scaling(&S, size.x, size.y, size.z);
+	DxMath::RotationZ(&R, (float)DirectX::XMConvertToRadians(rotation));
+	DxMath::Translation(&T, position.x, position.y, position.z);
 
 	world = S * R * T;
 	WB->SetWorld(world);
@@ -185,7 +185,7 @@ void PlayerAnimationRect::Render()
 void PlayerAnimationRect::Move(Vector3 position)
 {
 	this->position += position;
-	D3DXMatrixTranslation(&T, this->position.x, this->position.y, this->position.z);
+	DxMath::Translation(&T, this->position.x, this->position.y, this->position.z);
 	world = S * R * T;
 	WB->SetWorld(world);
 	TransformVertices();
@@ -194,7 +194,7 @@ void PlayerAnimationRect::Move(Vector3 position)
 void PlayerAnimationRect::Rotation(float rotation)
 {
 	this->rotation = rotation;
-	D3DXMatrixRotationZ(&R, (float)D3DXToRadian(this->rotation));
+	DxMath::RotationZ(&R, (float)DirectX::XMConvertToRadians(this->rotation));
 
 	world = S * R * T;
 	WB->SetWorld(world);
@@ -203,26 +203,27 @@ void PlayerAnimationRect::Rotation(float rotation)
 
 void PlayerAnimationRect::TransformVertices()
 {
-	//D3DXVec3TransformNormal() //벡터 이동   //지정된 행렬에 의해 3D 벡터 법선을 변환 한다.
-	D3DXVec3TransformCoord//정점 이동   //충돌을 체크하기 위한 좌표저장
+	const Vector3 center = vertices[0].position + Vector3(0.5f, 0.5f, 0);
+	//DxMath::TransformNormal() //벡터 이동   //지정된 행렬에 의해 3D 벡터 법선을 변환 한다.
+	DxMath::TransformCoord//정점 이동   //충돌을 체크하기 위한 좌표저장
 	(//지정된 행렬에 의해 3D 벡터를 변환 해, 그 결과를 w = 1 에 투영 한다.
 		&r.LT,						//반환할곳
 		&vertices[1].position,		//처리의 기본 정점정보
 		&world						//처리의 기본 매트릭스 정보
 	);
-	D3DXVec3TransformCoord//정점 이동
+	DxMath::TransformCoord//정점 이동
 	(
 		&r.Point,
-		&(vertices[0].position+Vector3(0.5f, 0.5f, 0)),
+		&center,
 		&world
 	);
-	D3DXVec3TransformCoord//정점 이동
+	DxMath::TransformCoord//정점 이동
 	(
 		&r.RT,
 		&vertices[3].position,
 		&world
 	);
-	D3DXVec3TransformCoord//정점 이동
+	DxMath::TransformCoord//정점 이동
 	(
 		&r.RB,
 		&vertices[2].position,

@@ -53,7 +53,7 @@ void Blade::SetSize(Vector3 tempSize)
 void Blade::SetPos(Vector3 tempPos)
 {
 	Vector3 temp= tempPos;
-	D3DXMatrixTranslation(&T, temp.x, temp.y,temp.z);
+	DxMath::Translation(&T, temp.x, temp.y,temp.z);
 	world = S * R * T;
 	WB->SetWorld(world);
 	TransformVertices();
