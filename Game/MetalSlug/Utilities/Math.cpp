@@ -271,17 +271,10 @@ bool Math::GroundObbIntersect(Player* p1, Ground* g1)
 	//¶¥ ±â¿ï±â
 	{	
 		Vector3 Range = g1->GetTransformedCoord().RT - g1->GetTransformedCoord().LT;
-		if (p1->GetisGround())
-		{
-			p1->GetObbInfo()->isObb = true;
-		}
-		else
-		{
-			p1->GetObbInfo()->isObb = false;
-		}
-		
+
 		p1->GetObbInfo()->Gradient = Range.y / Range.x;
-		p1->GetObbInfo()->alphaVal = g1->GetTransformedCoord().RT.y - (p1->GetObbInfo()->Gradient * (g1->GetTransformedCoord().RT.x - 30));
+		p1->GetObbInfo()->alphaVal = g1->GetTransformedCoord().RT.y -
+			(p1->GetObbInfo()->Gradient * g1->GetTransformedCoord().RT.x);
 	}
 
 	Vector3 dist = p1->GetRootPos() - g1->GetTransformedCoord().Point;
@@ -316,6 +309,11 @@ bool Math::GroundObbIntersect(Player* p1, Ground* g1)
 	if (c > a + b)
 		return false;
 
+	const float footX = p1->GetRootPos().x;
+	const float rampMinX = min(g1->GetTransformedCoord().LT.x, g1->GetTransformedCoord().RT.x);
+	const float rampMaxX = max(g1->GetTransformedCoord().LT.x, g1->GetTransformedCoord().RT.x);
+	p1->GetObbInfo()->isObb = footX >= rampMinX && footX <= rampMaxX;
+
 	return true;
 }
 
@@ -324,17 +322,10 @@ bool Math::GroundObbIntersect(Enemy* e1, Ground* g1)
 	//¶¥ ±â¿ï±â
 	{
 		Vector3 Range = g1->GetTransformedCoord().RT - g1->GetTransformedCoord().LT;
-		if (e1->GetisGround())
-		{
-			e1->GetObbInfo()->isObb = true;
-		}
-		else
-		{
-			e1->GetObbInfo()->isObb = false;
-		}
 
 		e1->GetObbInfo()->Gradient = Range.y / Range.x;
-		e1->GetObbInfo()->alphaVal = g1->GetTransformedCoord().RT.y - (e1->GetObbInfo()->Gradient * (g1->GetTransformedCoord().RT.x - 30));
+		e1->GetObbInfo()->alphaVal = g1->GetTransformedCoord().RT.y -
+			(e1->GetObbInfo()->Gradient * g1->GetTransformedCoord().RT.x);
 	}
 
 
@@ -369,6 +360,11 @@ bool Math::GroundObbIntersect(Enemy* e1, Ground* g1)
 	b = g1->GetScale().y * 0.5f;
 	if (c > a + b)
 		return false;
+
+	const float footX = e1->GetRootPos().x;
+	const float rampMinX = min(g1->GetTransformedCoord().LT.x, g1->GetTransformedCoord().RT.x);
+	const float rampMaxX = max(g1->GetTransformedCoord().LT.x, g1->GetTransformedCoord().RT.x);
+	e1->GetObbInfo()->isObb = footX >= rampMinX && footX <= rampMaxX;
 
 	return true;
 }

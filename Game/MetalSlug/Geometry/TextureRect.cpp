@@ -90,9 +90,18 @@ TextureRect::~TextureRect()
 
 void TextureRect::SetSRV(wstring path)
 {
-	this->texturePath = path;
+	if (srv && texturePath == path)
+		return;
+
+	ID3D11ShaderResourceView* nextSrv = nullptr;
 	//텍스쳐가 쉐이더에 접근 할 수 있게 함
-	ViewFactory::GenerateSRV(path, &srv);
+	ViewFactory::GenerateSRV(path, &nextSrv);
+	if (!nextSrv)
+		return;
+
+	SAFE_RELEASE(srv);
+	srv = nextSrv;
+	this->texturePath = path;
 }
 
 void TextureRect::SetShader(wstring shaderPath)

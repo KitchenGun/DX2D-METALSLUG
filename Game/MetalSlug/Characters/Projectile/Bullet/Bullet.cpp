@@ -25,13 +25,13 @@ Bullet::Bullet(Vector3 position, Vector3 size, float rotation, DIRECTION dir, PR
 		break;
 	case PROJECTILETYPE::PISTOL:
 		Damage = 1;
-		Speed = 150000;
+		Speed = 1500;
 		texture = new Texture2D(L"./_Textures/SFX/Weapon/NormalBullet.png");
 		animator->SetCurrentAnimClip(L"NormalBullet");
 	break;
 	case PROJECTILETYPE::HEAVY:
 		Damage = 1;
-		Speed = 140000;
+		Speed = 1400;
 		texture = new Texture2D(L"./_Textures/SFX/Weapon/NormalBullet.png");
 		animator->SetCurrentAnimClip(L"NormalBullet");
 		break;
@@ -57,14 +57,14 @@ void Bullet::Update()
 {
 	if (pt != PROJECTILETYPE::BOSSLASER)
 	{
-		if (rotation != 0 || rotation != 180)
+		if (rotation != 0 && rotation != 180)
 		{
-			Move(Speed * Vector3(cosf(DirectX::XMConvertToRadians(rotation)) * Time::Delta(), sinf(DirectX::XMConvertToRadians(rotation)) * Time::Delta(), 0));
+			Move(Speed * Vector3(cosf(DirectX::XMConvertToRadians(rotation)), sinf(DirectX::XMConvertToRadians(rotation)), 0));
 		}
 		else if (Dir == DIRECTION::RIGHT)
-			Move(Vector3(Speed * Time::Delta(), 0, 0));
+			Move(Vector3(Speed, 0, 0));
 		else if (Dir == DIRECTION::LEFT)
-			Move(Vector3(-Speed * Time::Delta(), 0, 0));
+			Move(Vector3(-Speed, 0, 0));
 	}
 
 	Projectile::Update();

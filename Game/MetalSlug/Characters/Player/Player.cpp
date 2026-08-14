@@ -704,8 +704,9 @@ void Player::Move(Vector3 tempPos)
 
 void Player::ObbGroundMove(Vector3 tempPos)
 {
-	Vector3 pos = Vector3(position.x + tempPos.x, 0, 0);
-	pos = Vector3(pos.x, (obbInfo->Gradient * pos.x) + obbInfo->alphaVal, 0);
+	const float nextX = position.x + tempPos.x;
+	const float footX = nextX + size.x * 0.5f;
+	Vector3 pos = Vector3(nextX, (obbInfo->Gradient * footX) + obbInfo->alphaVal, 0);
 	this->position = pos;
 	DxMath::Translation(&T, this->position.x, this->position.y, this->position.z);
 
