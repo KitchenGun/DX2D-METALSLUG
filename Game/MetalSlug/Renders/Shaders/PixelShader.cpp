@@ -16,6 +16,9 @@ void PixelShader::Create(const wstring path, const string entryName)
 	this->entryName = entryName;
 
 	CompileShader(path, entryName, "ps_5_0", &blob);
+	if (!blob)
+		return;
+
 	HRESULT hr = DEVICE->CreatePixelShader
 	(
 		blob->GetBufferPointer(),

@@ -119,6 +119,11 @@ void Editer::Init()
 
 void Editer::Update()
 {
+	for (Ground* ground : GroundList)
+	{
+		ground->Update();
+	}
+
 	//if (Keyboard::Get()->Down(VK_SPACE))
 	//{
 	//	InputGround();

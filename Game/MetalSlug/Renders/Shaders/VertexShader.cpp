@@ -16,6 +16,9 @@ void VertexShader::Create(wstring path, string entryName)
 	this->entryName = entryName;
 
 	CompileShader(path, entryName, "vs_5_0", &blob);
+	if (!blob)
+		return;
+
 	HRESULT hr = DEVICE->CreateVertexShader
 	(
 		blob->GetBufferPointer(),
